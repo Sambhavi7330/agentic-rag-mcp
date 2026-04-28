@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Agentic RAG Chatbot</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            margin: 0;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            margin-top: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .box {
+            display: flex;
+            gap: 20px;
+        }
+
+        .upload, .chat {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            width: 50%;
+        }
+
+        #chatBox {
+            height: 400px;
+            overflow-y: auto;
+            background: #020617;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .msg {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 8px;
+            max-width: 70%;
+            white-space: pre-wrap;
+        }
+
+        .user {
+            background: #2563eb;
+            margin-left: auto;
+        }
+
+        .bot {
+            background: #334155;
+            margin-right: auto;
+        }
+
+        /* ✅ ONLY loading message animates */
+        .loading::after {
+            content: " ⏳";
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0% { opacity: 0.2; }
+            50% { opacity: 1; }
+            100% { opacity: 0.2; }
+        }
+
+        input, button {
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        input {
+            width: 70%;
+        }
+
+        button {
+            background: #3b82f6;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            background: gray;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Agentic RAG Chatbot</h1>
+
+    <div class="box">
+
+        <!-- Upload -->
+        <div class="upload">
+            <h3>Upload Documents</h3>
+            <input type="file" id="fileInput" multiple>
+            <button onclick="uploadFile()">Upload</button>
+            <p id="uploadStatus"></p>
+        </div>
+
+        <!-- Chat -->
+        <div class="chat">
+            <h3>Chat</h3>
+
+            <div id="chatBox"></div>
+
+            <input type="text" id="query" placeholder="Ask something...">
+            <button id="sendBtn" onclick="ask()">Send</button>
+            <button onclick="resetChat()">Reset</button>
+        
+        </div>
+
+    </div>
+
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
